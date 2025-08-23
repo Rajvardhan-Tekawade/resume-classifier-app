@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Classifier - Debug Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .success {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+        .error {
+            border-color: #dc3545;
+            background-color: #f8d7da;
+        }
+        .loading {
+            display: none;
+            color: #007bff;
+            font-style: italic;
+        }
+        pre {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .status-good { color: #28a745; }
+        .status-bad { color: #dc3545; }
+        .status-warning { color: #ffc107; }
+    </style>
+</head>
+<body>
+    <h1>Resume Classifier - Debug Dashboard</h1>
+    
+    <!-- Service Status -->
+    <div class="container">
+        <h2>Service Status</h2>
+        <button onclick="checkServiceStatus()">Check Service Status</button>
+        <div class="loading" id="status-loading">Checking service status...</div>
+        <div id="service-status-result"></div>
+    </div>
+    
+    <!-- Classification Test -->
+    <div class="container">
+        <h2>Test Classification Only</h2>
+        <form id="classification-test-form" onsubmit="testClassification(event)">
+            <div class="form-group">
+                <label for="test-file">Upload PDF Resume:</label>
+                <input type="file" id="test-file" name="file" accept=".pdf" required>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="debug-mode" name="debug"> Enable debug mode
+                </label>
+            </div>
+            <button type="submit">Test Classification</button>
+        </form>
+        <div class="loading" id="classification-loading">Processing resume...</div>
+        <div id="classification-result"></div>
+    </div>
+    
+    <!-- Job Search Test -->
+    <div class="container">
+        <h2>Test Job Search Only</h2>
+        <form id="job-search-test-form" onsubmit="testJobSearch(event)">
+            <div class="form-group">
+                <label for="search-category">Category:</label>
+                <select id="search-category" name="category" required>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Web Designing">Web Designing</option>
+                    <option value="Java Developer">Java Developer</option>
+                    <option value="Python Developer">Python Developer</option>
+                    <option value="DevOps Engineer">DevOps Engineer</option>
+                    <option value="Business Analyst">Business Analyst</option>
+                    <option value="Testing">Testing</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="search-location">Location (optional):</label>
+                <input type="text" id="search-location" name="location" placeholder="e.g., New York, Remote">
+            </div>
+            <div class="form-group">
+                <label for="max-results">Max Results:</label>
+                <input type="number" id="max-results" name="max_results" value="5" min="1" max="20">
+            </div>
+            <button type="submit">Test Job Search</button>
+        </form>
+        <div class="loading" id="job-search-loading">Searching for jobs...</div>
+        <div id="job-search-result"></div>
+    </div>
+    
+    <!-- Full Process Test -->
+    <div class="container">
+        <h2>Test Full Process</h2>
+        <form id="full-test-form" onsubmit="testFullProcess(event)">
+            <div class="form-group">
+                <label for="full-test-file">Upload PDF Resume:</label>
+                <input type="file" id="full-test-file" name="file" accept=".pdf" required>
+            </div>
+            <div class="form-group">
+                <label for="full-location">Location (optional):</label>
+                <input type="text" id="full-location" name="location" placeholder="e.g., New York, Remote">
+            </div>
+            <div class="form-group">
+                <label for="full-skills">Additional Skills (optional):</label>
+                <textarea id="full-skills" name="additional_skills" placeholder="e.g., Python, Machine Learning, Data Analysis" rows="3"></textarea>
+            </div>
+            <button type="submit">Test Full Process</button>
+        </form>
+        <div class="loading" id="full-loading">Processing...</div>
+        <div id="full-result"></div>
+    </div>
+    
+    <script>
+        // Utility functions
+        function showLoading(elementId) {
+            document.getElementById(elementId).style.display = 'block';
+        }
+        
+        function hideLoading(elementId) {
+            document.getElementById(elementId).style.display = 'none';
+        }
+        
+        function showResult(elementId, content, isSuccess = true) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = content;
+            element.className = `result ${isSuccess ? 'success' : 'error'}`;
+        }
+        
+        // Service status check
+        async function checkServiceStatus() {
+            showLoading('status-loading');
+            try {
+                const response = await fetch('/api/debug/service-info');
+                const data = await response.json();
+                
+                let statusHtml = '<h3>Service Information</h3>';
+                
+                if (data.error) {
+                    statusHtml += `<div class="status-bad">Error: ${data.error}</div>`;
+                } else {
+                    statusHtml += `<div class="status-item"><span>Overall Status:</span><span class="${data.overall_status === 'operational' ? 'status-good' : 'status-bad'}">${data.overall_status}</span></div>`;
+                    
+                    // Classification service info
+                    statusHtml += '<h4>Classification Service</h4>';
+                    const classInfo = data.classification_service;
+                    statusHtml += `<div class="status-item"><span>Ready:</span><span class="${classInfo.service_ready ? 'status-good' : 'status-bad'}">${classInfo.service_ready}</span></div>`;
+                    statusHtml += `<div class="status-item"><span>Categories:</span><span>${classInfo.available_categories}</span></div>`;
+                    statusHtml += `<div class="status-item"><span>PDF Methods:</span><span>${classInfo.pdf_methods?.join(', ') || 'None'}</span></div>`;
+                    statusHtml += `<div class="status-item"><span>NLTK Available:</span><span class="${classInfo.nltk_available ? 'status-good' : 'status-warning'}">${classInfo.nltk_available}</span></div>`;
+                    
+                    // Job search service info
+                    statusHtml += '<h4>Job Search Service</h4>';
+                    const jobInfo = data.job_search_service;
+                    statusHtml += `<div class="status-item"><span>Gemini Configured:</span><span class="${jobInfo.gemini_configured ? 'status-good' : 'status-bad'}">${jobInfo.gemini_configured}</span></div>`;
+                    statusHtml += `<div class="status-item"><span>DuckDuckGo Available:</span><span class="${jobInfo.ddgs_available ? 'status-good' : 'status-bad'}">${jobInfo.ddgs_available}</span></div>`;
+                    statusHtml += `<div class="status-item"><span>Job Keywords:</span><span>${jobInfo.job_keywords_count}</span></div>`;
+                }
+                
+                showResult('service-status-result', statusHtml, !data.error);
+            } catch (error) {
+                showResult('service-status-result', `Error checking service status: ${error.message}`, false);
+            } finally {
+                hideLoading('status-loading');
+            }
+        }
+        
+        // Test classification
+        async function testClassification(event) {
+            event.preventDefault();
+            showLoading('classification-loading');
+            
+            const formData = new FormData(event.target);
+            
+            try {
+                const response = await fetch('/api/debug/test-classification', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    let resultHtml = '<h3>Classification Results</h3>';
+                    resultHtml += `<p><strong>File:</strong> ${data.filename}</p>`;
+                    resultHtml += `<p><strong>Text Length:</strong> ${data.text_length} characters</p>`;
+                    resultHtml += `<p><strong>Predicted Category:</strong> ${data.classification.category}</p>`;
+                    resultHtml += `<p><strong>Confidence:</strong> ${(data.classification.confidence * 100).toFixed(2)}%</p>`;
+                    
+                    if (data.classification.extracted_skills?.length > 0) {
+                        resultHtml += `<p><strong>Extracted Skills:</strong> ${data.classification.extracted_skills.join(', ')}</p>`;
+                    }
+                    
+                    if (data.text_preview) {
+                        resultHtml += `<h4>Text Preview:</h4><pre>${data.text_preview}</pre>`;
+                    }
+                    
+                    showResult('classification-result', resultHtml);
+                } else {
+                    showResult('classification-result', `Classification failed: ${data.error}`, false);
+                }
+            } catch (error) {
+                showResult('classification-result', `Error: ${error.message}`, false);
+            } finally {
+                hideLoading('classification-loading');
+            }
+        }
+        
+        // Test job search
+        async function testJobSearch(event) {
+            event.preventDefault();
+            showLoading('job-search-loading');
+            
+            const formData = new FormData(event.target);
+            
+            try {
+                const response = await fetch('/api/debug/test-job-search', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    let resultHtml = '<h3>Job Search Results</h3>';
+                    resultHtml += `<p><strong>Category:</strong> ${data.category}</p>`;
+                    resultHtml += `<p><strong>Location:</strong> ${data.location || 'Any'}</p>`;
+                    resultHtml += `<p><strong>Jobs Found:</strong> ${data.job_listings_count}</p>`;
+                    
+                    if (data.job_listings.length > 0) {
+                        resultHtml += '<h4>Job Listings:</h4>';
+                        data.job_listings.forEach((job, index) => {
+                            resultHtml += `
+                                <div style="border: 1px solid #ddd; padding: 10px; margin: 10px 0; border-radius: 4px;">
+                                    <h5>${job.title}</h5>
+                                    <p><strong>Company:</strong> ${job.company}</p>
+                                    <p><strong>Location:</strong> ${job.location}</p>
+                                    <p><strong>Source:</strong> ${job.source}</p>
+                                    <p><strong>Description:</strong> ${job.description}</p>
+                                    <p><a href="${job.url}" target="_blank">View Job</a></p>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    resultHtml += `<h4>AI Recommendations (${data.ai_recommendations_success ? 'Success' : 'Failed'}):</h4>`;
+                    resultHtml += `<pre>${data.ai_recommendations}</pre>`;
+                    
+                    showResult('job-search-result', resultHtml);
+                } else {
+                    showResult('job-search-result', `Job search failed: ${data.error}`, false);
+                }
+            } catch (error) {
+                showResult('job-search-result', `Error: ${error.message}`, false);
+            } finally {
+                hideLoading('job-search-loading');
+            }
+        }
+        
+        // Test full process
+        async function testFullProcess(event) {
+            event.preventDefault();
+            showLoading('full-loading');
+            
+            const formData = new FormData(event.target);
+            
+            try {
+                const response = await fetch('/api/classify-resume', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    let resultHtml = '<h3>Full Process Results</h3>';
+                    
+                    // Classification results
+                    resultHtml += '<h4>Classification:</h4>';
+                    resultHtml += `<p><strong>Category:</strong> ${data.classification.category}</p>`;
+                    resultHtml += `<p><strong>Confidence:</strong> ${(data.classification.confidence * 100).toFixed(2)}%</p>`;
+                    
+                    // Job results
+                    resultHtml += `<h4>Job Search:</h4>`;
+                    resultHtml += `<p><strong>Jobs Found:</strong> ${data.job_listings?.length || 0}</p>`;
+                    
+                    if (data.job_listings && data.job_listings.length > 0) {
+                        resultHtml += '<h5>Sample Jobs:</h5>';
+                        data.job_listings.slice(0, 3).forEach(job => {
+                            resultHtml += `
+                                <div style="border: 1px solid #ddd; padding: 10px; margin: 10px 0; border-radius: 4px;">
+                                    <strong>${job.title}</strong> at ${job.company}<br>
+                                    <small>${job.location} - ${job.source}</small>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    // AI recommendations
+                    if (data.ai_recommendations) {
+                        resultHtml += '<h4>AI Recommendations:</h4>';
+                        resultHtml += `<pre>${data.ai_recommendations}</pre>`;
+                    }
+                    
+                    showResult('full-result', resultHtml);
+                } else {
+                    showResult('full-result', `Process failed: ${data.error}`, false);
+                }
+            } catch (error) {
+                showResult('full-result', `Error: ${error.message}`, false);
+            } finally {
+                hideLoading('full-loading');
+            }
+        }
+        
+        // Load service status on page load
+        window.onload = function() {
+            checkServiceStatus();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+🔧 Gemini API Model Tester
+========================================
+✅ Found API key: AIzaSyDj_Y...
+
+🔍 Listing all available models:
+   📋 models/embedding-gecko-001 - Embedding Gecko
+      Supports: ['embedText', 'countTextTokens']
+   📋 models/gemini-1.5-pro-latest - Gemini 1.5 Pro Latest
+      Supports: ['generateContent', 'countTokens']
+   📋 models/gemini-1.5-pro-002 - Gemini 1.5 Pro 002
+      Supports: ['generateContent', 'countTokens', 'createCachedContent']
+   📋 models/gemini-1.5-pro - Gemini 1.5 Pro
+      Supports: ['generateContent', 'countTokens']
+   📋 models/gemini-1.5-flash-latest - Gemini 1.5 Flash Latest
+      Supports: ['generateContent', 'countTokens']
+   📋 models/gemini-1.5-flash - Gemini 1.5 Flash
+      Supports: ['generateContent', 'countTokens']
+   📋 models/gemini-1.5-flash-002 - Gemini 1.5 Flash 002
+      Supports: ['generateContent', 'countTokens', 'createCachedContent']
+   📋 models/gemini-1.5-flash-8b - Gemini 1.5 Flash-8B
+      Supports: ['createCachedContent', 'generateContent', 'countTokens']
+   📋 models/gemini-1.5-flash-8b-001 - Gemini 1.5 Flash-8B 001
+      Supports: ['createCachedContent', 'generateContent', 'countTokens']
+   📋 models/gemini-1.5-flash-8b-latest - Gemini 1.5 Flash-8B Latest
+      Supports: ['createCachedContent', 'generateContent', 'countTokens']
+   📋 models/gemini-2.5-pro-preview-03-25 - Gemini 2.5 Pro Preview 03-25
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.5-flash-preview-05-20 - Gemini 2.5 Flash Preview 05-20
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.5-flash - Gemini 2.5 Flash
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.5-flash-lite-preview-06-17 - Gemini 2.5 Flash-Lite Preview 06-17
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.5-pro-preview-05-06 - Gemini 2.5 Pro Preview 05-06
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.5-pro-preview-06-05 - Gemini 2.5 Pro Preview
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.5-pro - Gemini 2.5 Pro
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.0-flash-exp - Gemini 2.0 Flash Experimental
+      Supports: ['generateContent', 'countTokens', 'bidiGenerateContent']
+   📋 models/gemini-2.0-flash - Gemini 2.0 Flash
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.0-flash-001 - Gemini 2.0 Flash 001
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.0-flash-exp-image-generation - Gemini 2.0 Flash (Image Generation) Experimental
+      Supports: ['generateContent', 'countTokens', 'bidiGenerateContent']
+   📋 models/gemini-2.0-flash-lite-001 - Gemini 2.0 Flash-Lite 001
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.0-flash-lite - Gemini 2.0 Flash-Lite
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.0-flash-preview-image-generation - Gemini 2.0 Flash Preview Image Generation
+      Supports: ['generateContent', 'countTokens']
+   📋 models/gemini-2.0-flash-lite-preview-02-05 - Gemini 2.0 Flash-Lite Preview 02-05
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.0-flash-lite-preview - Gemini 2.0 Flash-Lite Preview
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.0-pro-exp - Gemini 2.0 Pro Experimental
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.0-pro-exp-02-05 - Gemini 2.0 Pro Experimental 02-05
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-exp-1206 - Gemini Experimental 1206
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.0-flash-thinking-exp-01-21 - Gemini 2.5 Flash Preview 05-20
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.0-flash-thinking-exp - Gemini 2.5 Flash Preview 05-20
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.0-flash-thinking-exp-1219 - Gemini 2.5 Flash Preview 05-20
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/gemini-2.5-flash-preview-tts - Gemini 2.5 Flash Preview TTS
+      Supports: ['countTokens', 'generateContent']
+   📋 models/gemini-2.5-pro-preview-tts - Gemini 2.5 Pro Preview TTS
+      Supports: ['countTokens', 'generateContent']
+   📋 models/learnlm-2.0-flash-experimental - LearnLM 2.0 Flash Experimental
+      Supports: ['generateContent', 'countTokens']
+   📋 models/gemma-3-1b-it - Gemma 3 1B
+      Supports: ['generateContent', 'countTokens']
+   📋 models/gemma-3-4b-it - Gemma 3 4B
+      Supports: ['generateContent', 'countTokens']
+   📋 models/gemma-3-12b-it - Gemma 3 12B
+      Supports: ['generateContent', 'countTokens']
+   📋 models/gemma-3-27b-it - Gemma 3 27B
+      Supports: ['generateContent', 'countTokens']
+   📋 models/gemma-3n-e4b-it - Gemma 3n E4B
+      Supports: ['generateContent', 'countTokens']
+   📋 models/gemma-3n-e2b-it - Gemma 3n E2B
+      Supports: ['generateContent', 'countTokens']
+   📋 models/gemini-2.5-flash-lite - Gemini 2.5 Flash-Lite
+      Supports: ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']
+   📋 models/embedding-001 - Embedding 001
+      Supports: ['embedContent']
+   📋 models/text-embedding-004 - Text Embedding 004
+      Supports: ['embedContent']
+   📋 models/gemini-embedding-exp-03-07 - Gemini Embedding Experimental 03-07
+      Supports: ['embedContent', 'countTextTokens', 'countTokens']
+   📋 models/gemini-embedding-exp - Gemini Embedding Experimental
+      Supports: ['embedContent', 'countTextTokens', 'countTokens']
+   📋 models/gemini-embedding-001 - Gemini Embedding 001
+      Supports: ['embedContent', 'countTextTokens', 'countTokens']
+   📋 models/aqa - Model that performs Attributed Question Answering.
+      Supports: ['generateAnswer']
+   📋 models/imagen-3.0-generate-002 - Imagen 3.0
+      Supports: ['predict']
+   📋 models/imagen-4.0-generate-preview-06-06 - Imagen 4 (Preview)
+      Supports: ['predict']
+   📋 models/imagen-4.0-ultra-generate-preview-06-06 - Imagen 4 Ultra (Preview)
+      Supports: ['predict']
+   📋 models/imagen-4.0-generate-001 - Imagen 4
+      Supports: ['predict']
+   📋 models/imagen-4.0-ultra-generate-001 - Imagen 4 Ultra
+      Supports: ['predict']
+   📋 models/imagen-4.0-fast-generate-001 - Imagen 4 Fast
+      Supports: ['predict']
+   📋 models/veo-2.0-generate-001 - Veo 2
+      Supports: ['predictLongRunning']
+   📋 models/veo-3.0-generate-preview - Veo 3
+      Supports: ['predictLongRunning']
+   📋 models/veo-3.0-fast-generate-preview - Veo 3 fast
+      Supports: ['predictLongRunning']
+   📋 models/gemini-2.5-flash-preview-native-audio-dialog - Gemini 2.5 Flash Preview Native Audio Dialog
+      Supports: ['countTokens', 'bidiGenerateContent']
+   📋 models/gemini-2.5-flash-exp-native-audio-thinking-dialog - Gemini 2.5 Flash Exp Native Audio Thinking Dialog   
+      Supports: ['countTokens', 'bidiGenerateContent']
+   📋 models/gemini-2.0-flash-live-001 - Gemini 2.0 Flash 001
+      Supports: ['bidiGenerateContent', 'countTokens']
+   📋 models/gemini-live-2.5-flash-preview - Gemini Live 2.5 Flash Preview
+      Supports: ['bidiGenerateContent', 'countTokens']
+   📋 models/gemini-2.5-flash-live-preview - Gemini 2.5 Flash Live Preview
+      Supports: ['bidiGenerateContent', 'countTokens']
+
+🧪 Testing model initialization:
+   ✅ gemini-1.5-flash - SUCCESS
+   ✅ gemini-1.5-pro - SUCCESS
+   ✅ gemini-1.0-pro - SUCCESS
+   ✅ gemini-pro - SUCCESS
+   ✅ models/gemini-1.5-flash - SUCCESS
+   ✅ models/gemini-1.5-pro - SUCCESS
+   ✅ models/gemini-1.0-pro - SUCCESS
+   ✅ models/gemini-pro - SUCCESS
+
+🚀 Testing content generation with first working model: gemini-1.5-flash
+   ✅ Content generation successful!
+   📝 Response: Several options, depending on the context:
+
+**Option 1 (Most Formal):**
+
+> Dear [Hiring Manager Name],
+
+> I hope this email finds you well.
+
+
+**Option 2 (Slightly Less Formal, but still professional):**
+
+> Dear [Hiring Manager Name],
+
+> I am writing to express my interest in the [Job Title] position advertised on [Platform].
+
+
+**Option 3 (If you know someone at the company):**
+
+> Dear [Hiring Manager Name],
+
+> I am writing to express my interest in the [Job Title] position at [Company Name].  [Mutual Connection's Name] suggested I reach out to you.
+
+
+**Option 4 (For a networking email, not directly applying for a job):**
+
+> Dear [Hiring Manager Name],
+
+> My name is [Your Name] and I am a [Your Profession] with [Number] years of experience in [Industry]. I am reaching out to learn more about [Company Name]'s work in [Area of interest].
+
+
+Remember to replace the bracketed information with the appropriate details.  Choose the option that best suits the situation.  Avoid overly casual greetings like "Hi" or "Hey."
+
+
+✅ Working models found: ['gemini-1.5-flash', 'gemini-1.5-pro', 'gemini-1.0-pro', 'gemini-pro', 'models/gemini-1.5-flash', 'models/gemini-1.5-pro', 'models/gemini-1.0-pro', 'models/gemini-pro']
+💡 Recommended model to use: gemini-1.5-flash
