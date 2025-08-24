@@ -16,7 +16,7 @@ from typing import Optional, List
 import logging
 
 from backend.services.classification_service import ResumeClassificationService
-from backend.services.job_search_service import JobSearchService
+from backend.services.enhanced_job_search_service import EnhancedJobSearchService
 from backend.config import settings
 
 
@@ -51,7 +51,7 @@ try:
         vectorizer_path=settings.VECTORIZER_PATH,
         encoder_path=settings.ENCODER_PATH
     )
-    job_search_service = JobSearchService(gemini_api_key=settings.GEMINI_API_KEY)
+    job_search_service = EnhancedJobSearchService(gemini_api_key=settings.GEMINI_API_KEY)
     logger.info("Services initialized successfully")
 except Exception as e:
     logger.error(f"Error initializing services: {e}")
@@ -115,8 +115,8 @@ async def classify_resume(
             classification_result = classification_service.classify_resume(resume_text)
             logger.info(f"Classification result: {classification_result['category']}")
             
-            # Search for jobs
-            job_listings = await job_search_service.search_jobs(
+            # Search for jobs using enhanced service
+            job_listings = await job_search_service.search_jobs_live(
                 category=classification_result['category'],
                 location=location or "",
                 max_results=15
@@ -165,7 +165,7 @@ async def search_jobs_by_category(
 ):
     """Search jobs by category without resume upload"""
     try:
-        job_listings = await job_search_service.search_jobs(
+        job_listings = await job_search_service.search_jobs_live(
             category=category,
             location=location,
             max_results=max_results
@@ -206,9 +206,9 @@ async def get_service_info():
         
         # Test job search service
         job_search_info = {
-            'gemini_configured': bool(job_search_service.gemini_model),
-            'ddgs_available': job_search_service.ddgs is not None,
-            'job_keywords_count': len(job_search_service.job_keywords),
+            'gemini_configured': bool(job_search_service.gemini_api_key),
+            'scraping_available': job_search_service.scraping_available,
+            'webdriver_ready': job_search_service.driver is not None,
             'job_sites_count': len(job_search_service.job_sites)
         }
         
@@ -283,7 +283,7 @@ async def test_job_search(
         logger.info(f"Debug: Testing job search for category: {category}")
         
         # Test job search
-        job_listings = await job_search_service.search_jobs(
+        job_listings = await job_search_service.search_jobs_live(
             category=category,
             location=location,
             max_results=max_results
