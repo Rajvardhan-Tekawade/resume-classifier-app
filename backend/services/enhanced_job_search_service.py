@@ -1,7 +1,7 @@
 """
 Enhanced Job Search Service using Puppeteer for Live Web Scraping
 """
-
+import tempfile
 import asyncio
 import re
 import logging
@@ -88,16 +88,31 @@ class EnhancedJobSearchService:
     def _init_webdriver(self):
         """Initialize Chrome webdriver with headless options"""
         try:
-            chrome_options = Options()
-            chrome_options.add_argument("--headless")  # Run in background
+            
+            chrome_options = Options() 
+                # Required flags to fix "DevToolsActivePort file doesn't exist"
+            chrome_options.add_argument("--headless=new")
+            chrome_options.add_argument("--disable-gpu")
             chrome_options.add_argument("--no-sandbox")
             chrome_options.add_argument("--disable-dev-shm-usage")
-            chrome_options.add_argument("--disable-gpu")
-            chrome_options.add_argument("--window-size=1920,1080")
-            chrome_options.add_argument("--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
+
+            # ✅ Fix for Windows headless: use temp user data + disable first run
+            user_data_dir = tempfile.mkdtemp()
+            chrome_options.add_argument(f"--user-data-dir={user_data_dir}")
+            chrome_options.add_argument("--disable-blink-features=AutomationControlled")
+            chrome_options.add_argument("--remote-debugging-port=9222")
+            chrome_options.add_argument("--disable-software-rasterizer")
+            chrome_options.add_argument("--disable-extensions")
+            chrome_options.add_argument("--disable-background-networking")
+            chrome_options.add_argument("--disable-sync")
+            chrome_options.add_argument("--disable-translate")
+            chrome_options.add_argument("--metrics-recording-only")
+            chrome_options.add_argument("--safebrowsing-disable-auto-update")
+            user_data_dir = tempfile.mkdtemp()
+            chrome_options.add_argument(f"--user-data-dir={user_data_dir}")
             
             # Auto-download ChromeDriver
-            service = Service(ChromeDriverManager().install())
+            service = Service(ChromeDriverManager(driver_version="140.0.7339.81").install())
             self.driver = webdriver.Chrome(service=service, options=chrome_options)
             logger.info("Chrome webdriver initialized successfully")
             
